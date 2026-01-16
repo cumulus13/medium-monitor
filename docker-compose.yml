@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  medium-monitor:
+    build: .
+    container_name: medium-monitor
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - redis
+    
+  redis:
+    image: redis:7-alpine
+    container_name: medium-monitor-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+
+volumes:
+  redis-data:
